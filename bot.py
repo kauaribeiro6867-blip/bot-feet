@@ -27,13 +27,19 @@ from datetime import datetime
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-from telegram import InputFile
-from telegram.ext import (
-    ApplicationBuilder,
-    CommandHandler,
-    MessageHandler,
-    filters,
-)
+try:
+    from telegram import InputFile
+    from telegram.ext import (
+        ApplicationBuilder,
+        CommandHandler,
+        MessageHandler,
+        filters,
+    )
+except ImportError:
+    raise SystemExit(
+        "ERRO: biblioteca python-telegram-bot não encontrada.\n"
+        "Instale as dependências com: pip install -r requirements.txt"
+    )
 
 # ---------------------------------------------------------------------------
 # 1. Configuração
